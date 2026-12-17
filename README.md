@@ -13,7 +13,7 @@ Jaya Jaya Institut adalah institusi pendidikan perguruan tinggi yang berdiri sej
 
 ### Cakupan Proyek
 
-- Analisis data siswa untuk mencari faktor yang berhubungan dengan dropout (`notebook.ipynb`).
+- Analisis data siswa untuk mencari faktor yang berhubungan dengan dropout, dimulai dari agregasi data per kategori dan per status siswa lalu dilanjutkan dengan visualisasi (`notebook.ipynb`).
 - Dashboard di Looker Studio untuk memonitor status siswa dan faktor-faktor dropout.
 - Model machine learning yang memprediksi risiko dropout dari data pendaftaran dan hasil semester 1.
 - Prototype aplikasi Streamlit (`app.py`) yang bisa dipakai staf untuk memeriksa risiko satu siswa maupun banyak siswa sekaligus.
@@ -75,6 +75,36 @@ Temuan penting:
 - Faktor finansial sangat kuat: siswa yang menunggak biaya kuliah hampir pasti dropout (94,0%), sedangkan penerima beasiswa hanya 13,8%.
 - Program studi dengan dropout rate tinggi lainnya: Equinculture 65,0%, Management kelas malam 63,6%, dan Basic Education 59,9%. Biofuel Production Technologies tercatat 88,9% tetapi hanya 9 siswa.
 - Indikator ekonomi makro (pengangguran, inflasi, GDP) hampir tidak berkorelasi dengan dropout.
+
+### Ringkasan agregasi dan perbandingan antarstatus
+
+Notebook meringkas data secara bertahap (agregasi per kategori, per status, performa akademik, lalu analisis komparatif) sebelum membuat grafik. Hasil utamanya:
+
+**Faktor yang paling membedakan siswa** (selisih dropout rate tertinggi dan terendah, kategori minimal 30 siswa):
+
+| Peringkat | Faktor | Tertinggi | Terendah | Selisih (poin) |
+|---|---|---|---|---|
+| 1 | SKS lulus semester 2 | 1-2 SKS: 97,6% | 7-8 SKS: 6,6% | 91,0 |
+| 2 | SKS lulus semester 1 | 1-2 SKS: 96,7% | 7-8 SKS: 8,2% | 88,5 |
+| 3 | Rata-rata nilai semester 1 | 10 ke bawah: 98,4% | di atas 14: 11,4% | 87,0 |
+| 4 | Program studi | Informatics Engineering: 86,8% | Nursing: 17,7% | 69,1 |
+| 5 | Status biaya kuliah | Menunggak: 94,0% | Lunas: 30,7% | 63,3 |
+
+**Perbandingan karakteristik siswa berdasarkan status:**
+
+| Karakteristik | Dropout | Enrolled | Graduate |
+|---|---|---|---|
+| Rata-rata SKS lulus semester 1 | 2,55 | 4,32 | 6,23 |
+| Rata-rata SKS lulus semester 2 | 1,94 | 4,06 | 6,18 |
+| Siswa tanpa SKS lulus, semester 1 (%) | 40,1 | 8,9 | 3,5 |
+| Siswa tanpa SKS lulus, semester 2 (%) | 51,2 | 8,6 | 3,4 |
+| Biaya kuliah menunggak (%) | 32,2 | 5,3 | 1,3 |
+| Punya tunggakan / debtor (%) | 22,0 | 11,3 | 4,6 |
+| Penerima beasiswa (%) | 9,4 | 16,4 | 37,8 |
+| Laki-laki (%) | 49,3 | 38,7 | 24,8 |
+| Usia saat mendaftar (rata-rata, tahun) | 26,1 | 22,4 | 21,8 |
+
+Siswa Dropout mengambil jumlah SKS yang hampir sama dengan Graduate (selisih 0,85 SKS pada semester 1), tetapi lulus jauh lebih sedikit (selisih 3,68 SKS). Artinya masalahnya ada pada kemampuan menyelesaikan SKS, bukan pada beban yang diambil. Nilai masuk hampir tidak berbeda (125,0 vs 128,8), sehingga performa setelah masuk kuliah lebih menentukan daripada kemampuan awal.
 
 ## Menjalankan Sistem Machine Learning
 
