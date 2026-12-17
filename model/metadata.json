@@ -1,0 +1,79 @@
+{
+  "model": "Logistic Regression",
+  "sklearn_version": "1.9.1",
+  "target": "Dropout (1) vs Graduate (0)",
+  "fitur": [
+    "Course",
+    "Tuition_fees_up_to_date",
+    "Scholarship_holder",
+    "Debtor",
+    "Gender",
+    "Age_at_enrollment",
+    "Admission_grade",
+    "Curricular_units_1st_sem_enrolled",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_1st_sem_grade"
+  ],
+  "fitur_kategori": [
+    "Course"
+  ],
+  "jumlah_data_latih": 3630,
+  "ambang_risiko": {
+    "sedang": 0.3,
+    "tinggi": 0.6
+  },
+  "metrik_uji": {
+    "roc_auc": 0.9528,
+    "recall_dropout": 0.8768,
+    "precision_dropout": 0.8799,
+    "f1_dropout": 0.8783,
+    "akurasi": 0.905
+  },
+  "rentang": {
+    "Tuition_fees_up_to_date": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "Scholarship_holder": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "Debtor": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "Gender": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "Age_at_enrollment": [
+      17.0,
+      70.0,
+      20.0
+    ],
+    "Admission_grade": [
+      95.0,
+      190.0,
+      126.5
+    ],
+    "Curricular_units_1st_sem_enrolled": [
+      0.0,
+      26.0,
+      6.0
+    ],
+    "Curricular_units_1st_sem_approved": [
+      0.0,
+      26.0,
+      5.0
+    ],
+    "Curricular_units_1st_sem_grade": [
+      0.0,
+      18.875,
+      12.34142857142857
+    ]
+  }
+}
