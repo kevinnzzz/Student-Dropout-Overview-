@@ -42,7 +42,7 @@ Jalankan semua sel di `notebook.ipynb`. Notebook menghasilkan `data_dashboard.cs
 
 Dashboard dibuat dengan **Looker Studio** memakai `data_dashboard.csv`.
 
-**Link dashboard:** <ISI LINK LOOKER STUDIO>
+**Link dashboard:** https://datastudio.google.com/reporting/21618bb0-6acd-437b-913a-a9c71c52b9f0
 
 ![Dashboard Jaya Jaya Institut](kevin_davindio_atha_dicoding-dashboard.png)
 
@@ -58,16 +58,16 @@ Dashboard dibuat dengan **Looker Studio** memakai `data_dashboard.csv`.
 
 Dari 3.630 siswa dengan hasil akhir, **39,1%** dropout (1.421 siswa). Jika dihitung dari seluruh 4.424 siswa, dropout adalah 32,1% (794 siswa masih aktif).
 
-| Faktor | Kelompok dengan dropout rate tinggi | Kelompok pembanding |
-|---|---|---|
-| Biaya kuliah | Menunggak: **94,0%** (486 siswa) | Lunas: 30,7% |
-| Tunggakan (debtor) | Ada tunggakan: **75,5%** (413 siswa) | Tidak ada: 34,5% |
-| Beasiswa | Bukan penerima: **48,4%** | Penerima: 13,8% |
-| SKS lulus semester 1 | 0 SKS: **88,1%**; 1-2 SKS: **96,7%** | 5-6 SKS: 16,8% |
-| Usia saat mendaftar | 26-30 tahun: **70,2%** | 19 tahun ke bawah: 25,2% |
-| Jenis kelamin | Laki-laki: **56,1%** | Perempuan: 30,2% |
-| Kelas | Malam: **50,7%** | Siang: 37,7% |
-| Program studi | Informatics Engineering: **86,8%** (106 siswa) | Nursing: 17,7% (666 siswa) |
+| Faktor               | Kelompok dengan dropout rate tinggi            | Kelompok pembanding        |
+| -------------------- | ---------------------------------------------- | -------------------------- |
+| Biaya kuliah         | Menunggak: **94,0%** (486 siswa)               | Lunas: 30,7%               |
+| Tunggakan (debtor)   | Ada tunggakan: **75,5%** (413 siswa)           | Tidak ada: 34,5%           |
+| Beasiswa             | Bukan penerima: **48,4%**                      | Penerima: 13,8%            |
+| SKS lulus semester 1 | 0 SKS: **88,1%**; 1-2 SKS: **96,7%**           | 5-6 SKS: 16,8%             |
+| Usia saat mendaftar  | 26-30 tahun: **70,2%**                         | 19 tahun ke bawah: 25,2%   |
+| Jenis kelamin        | Laki-laki: **56,1%**                           | Perempuan: 30,2%           |
+| Kelas                | Malam: **50,7%**                               | Siang: 37,7%               |
+| Program studi        | Informatics Engineering: **86,8%** (106 siswa) | Nursing: 17,7% (666 siswa) |
 
 Temuan penting:
 
@@ -80,7 +80,7 @@ Temuan penting:
 
 Prototype dibuat dengan **Streamlit** (`app.py`) dan memakai model Logistic Regression di folder `model/`. Aplikasi punya tiga tab: prediksi satu siswa (form), prediksi banyak siswa lewat unggah CSV (dengan tombol data contoh), dan penjelasan model.
 
-**Link prototype (Streamlit Community Cloud):** <ISI LINK STREAMLIT>
+**Link prototype (Streamlit Community Cloud):** https://student-dropout-overview-dashboard.streamlit.app/
 
 **Menjalankan di komputer sendiri:**
 
@@ -93,10 +93,10 @@ Aplikasi terbuka di `http://localhost:8501`. Jika versi scikit-learn di komputer
 
 **Cara memakai:**
 
-1. Tab **Prediksi satu siswa**: isi data pendaftaran dan hasil semester 1, lalu klik *Prediksi risiko dropout*. Hasilnya berupa probabilitas dropout, kategori risiko (Rendah, Sedang, Tinggi), saran tindak lanjut, dan hal yang perlu diperhatikan.
-2. Tab **Prediksi banyak siswa (CSV)**: unduh template contoh, isi dengan data siswa (kolom sama dengan template), unggah, lalu unduh hasilnya. Tombol *Coba dengan 20 siswa contoh* bisa dipakai untuk mencoba tanpa menyiapkan file.
+1. Tab **Prediksi satu siswa**: isi data pendaftaran dan hasil semester 1, lalu klik _Prediksi risiko dropout_. Hasilnya berupa probabilitas dropout, kategori risiko (Rendah, Sedang, Tinggi), saran tindak lanjut, dan hal yang perlu diperhatikan.
+2. Tab **Prediksi banyak siswa (CSV)**: unduh template contoh, isi dengan data siswa (kolom sama dengan template), unggah, lalu unduh hasilnya. Tombol _Coba dengan 20 siswa contoh_ bisa dipakai untuk mencoba tanpa menyiapkan file.
 
-**Deploy ke Streamlit Community Cloud:** unggah folder proyek ke repository GitHub, buka [share.streamlit.io](https://share.streamlit.io), pilih *New app*, isi repository, branch, dan `app.py` sebagai main file, buka *Advanced settings* dan pilih Python 3.11, lalu *Deploy*.
+**Deploy ke Streamlit Community Cloud:** unggah folder proyek ke repository GitHub, buka [share.streamlit.io](https://share.streamlit.io), pilih _New app_, isi repository, branch, dan `app.py` sebagai main file, buka _Advanced settings_ dan pilih Python 3.11, lalu _Deploy_.
 
 **Tentang model:** target `Dropout` (1) vs `Graduate` (0). Fitur (10): program studi, status biaya kuliah, penerima beasiswa, status tunggakan, jenis kelamin, usia saat mendaftar, nilai masuk, serta jumlah SKS diambil, SKS lulus, dan rata-rata nilai semester 1. Fitur dibatasi pada data yang sudah tersedia di akhir semester 1 supaya deteksi bisa dilakukan lebih dini dan form mudah diisi.
 
